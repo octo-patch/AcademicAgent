@@ -49,6 +49,20 @@ MINIMAX_MODELS: dict[str, MiniMaxModelMetadata] = {
         max_output_tokens=524_288,
         reasoning_efforts=("low", "medium", "high", "xhigh", "max"),
     ),
+    "MiniMax-M4": MiniMaxModelMetadata(
+        model_id="MiniMax-M4",
+        context_window=1_000_000,
+        pricing_usd_per_million_tokens={
+            "input": 0.80,
+            "output": 3.10,
+            "cache_read": 0.05,
+            "cache_write": None,
+        },
+        input_modalities=("text", "image", "video"),
+        thinking=("adaptive",),
+        max_output_tokens=262_144,
+        reasoning_efforts=("low", "medium", "high", "xhigh", "max"),
+    ),
     "MiniMax-M3": MiniMaxModelMetadata(
         model_id="MiniMax-M3",
         context_window=1_000_000,

@@ -100,7 +100,7 @@ def invoke_text(caller, model=None):
 
 @pytest.mark.parametrize("caller", ["extraction", "report", "classification", "rca"])
 @pytest.mark.parametrize("base_url", [None, "https://api.minimaxi.com/v1", "https://custom.invalid/v1"])
-@pytest.mark.parametrize("saved_model", [None, "MiniMax-M3", "MiniMax-M2.7", "MiniMax-M2", "custom-model"])
+@pytest.mark.parametrize("saved_model", [None, "MiniMax-M4", "MiniMax-M3", "MiniMax-M2.7", "MiniMax-M2", "custom-model"])
 def test_text_default_and_saved_models_reach_http(requests, monkeypatch, caller, base_url, saved_model):
     if base_url:
         monkeypatch.setenv("MINIMAX_BASE_URL", base_url)
@@ -132,7 +132,7 @@ def test_explicit_model_overrides_saved_model(requests, monkeypatch, caller, mod
     assert requests[0][1]["model"] == model
 
 
-@pytest.mark.parametrize("model", [None, "abab6.5s-chat", "custom-vision"])
+@pytest.mark.parametrize("model", [None, "MiniMax-M4", "abab6.5s-chat", "custom-vision"])
 @pytest.mark.parametrize("base_url", ["https://api.minimax.io/v1", "https://api.minimaxi.com/v1"])
 def test_vision_model_and_image_payload_are_preserved(requests, monkeypatch, model, base_url):
     monkeypatch.setenv("MINIMAX_MODEL", "MiniMax-M3.1-Flash")

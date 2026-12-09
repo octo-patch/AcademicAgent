@@ -15,7 +15,7 @@ from src.evaluation.cost import price_for
 def test_minimax_model_metadata_matches_supported_models():
     assert MINIMAX_PROVIDER_NAME == "MiniMax"
     assert DEFAULT_MINIMAX_MODEL == "MiniMax-M3.1-Flash"
-    assert MINIMAX_MODEL_IDS == ("MiniMax-M3.1-Flash", "MiniMax-M3")
+    assert MINIMAX_MODEL_IDS == ("MiniMax-M3.1-Flash", "MiniMax-M4", "MiniMax-M3")
 
     flash = MINIMAX_MODELS[DEFAULT_MINIMAX_MODEL]
     assert flash.context_window == 1_000_000
@@ -29,6 +29,15 @@ def test_minimax_model_metadata_matches_supported_models():
     assert flash.thinking == ("adaptive",)
     assert flash.reasoning_efforts == ("low", "medium", "high", "xhigh", "max")
     assert flash.to_dict()["max_output_tokens"] == 524_288
+
+    m4 = MINIMAX_MODELS["MiniMax-M4"]
+    assert m4.context_window == 1_000_000
+    assert m4.max_output_tokens == 262_144
+    assert m4.input_modalities == ("text", "image", "video")
+    assert m4.thinking == ("adaptive",)
+    assert m4.reasoning_efforts == ("low", "medium", "high", "xhigh", "max")
+    assert m4.pricing_usd_per_million_tokens["cache_read"] == 0.05
+    assert m4.pricing_usd_per_million_tokens["cache_write"] is None
 
     m3 = MINIMAX_MODELS["MiniMax-M3"]
     assert m3.context_window == 1_000_000
@@ -102,6 +111,7 @@ def test_model_metadata_reaches_active_integrations(monkeypatch):
 
 def test_cost_table_uses_model_metadata_pricing():
     assert price_for("MiniMax-M3.1-Flash") == {"input": 0.00015, "output": 0.0006}
+    assert price_for("MiniMax-M4") == {"input": 0.0008, "output": 0.0031}
     assert price_for("MiniMax-M3") == {"input": 0.0003, "output": 0.0012}
     assert price_for("MiniMax-M2.7") == {"input": 0.0003, "output": 0.0012}
     assert price_for("MiniMax-M2") == {"input": 0.0003, "output": 0.0014}
